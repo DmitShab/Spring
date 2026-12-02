@@ -15,11 +15,15 @@ import java.util.Map;
 import static io.restassured.RestAssured.given;
 
 public abstract class BaseHttpClient {
-    @Autowired
-    ConfigParams config;
+    private String baseUrl;
+
+    protected BaseHttpClient(String baseUrl) {
+        this.baseUrl = baseUrl;
+    }
+
     public RequestSpecification spec() {
-       return new RequestSpecBuilder()
-                .setBaseUri(config.postHost)
+        return new RequestSpecBuilder()
+                .setBaseUri(baseUrl)
                 .setContentType(ContentType.JSON)
                 .setRelaxedHTTPSValidation()
                 .addFilter(new RequestLoggingFilter())
@@ -27,11 +31,14 @@ public abstract class BaseHttpClient {
                 .addFilter(new ErrorLoggingFilter())
                 .build();
     }
+
+
     protected Response doGetRequest(String path) {
         return given()
                 .spec(spec())
                 .get(path);
     }
+
     protected Response doPostRequest(String path, Object body) {
         return given()
                 .spec(spec())

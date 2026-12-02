@@ -17,15 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class PostSteps {
     @Autowired
     PostApi postApi;
-    @Autowired
-    TestData data;
 
-//    @Step("Отправка валидного post запроса")
-//    public PostRequestResponse sendValidPostRequest(PostRequestRequest body) {
-//        Response response = postApi.postRequest(body);
-//        validResponseCode201(response);
-//        return response.as(PostRequestResponse.class);
-//    }
     @Step("Отправка валидного post запроса")
     public Response sendValidPostRequest(PostRequestRequest body) {
         return postApi.postRequest(body);
@@ -57,13 +49,5 @@ public class PostSteps {
                 () -> assertEquals(body.getUserId(), response.getUserId()),
                 () -> assertEquals(body.getTitle(), response.getTitle())
         );
-    }
-
-    @Step("Проверка сценария №1")
-    public void checkScenario1() {
-        PostRequestRequest body = data.defaultPost().build();
-        Response response = sendValidPostRequest(body);
-        validResponseCode201(response);
-        validateResponse(body, response.as(PostRequestResponse.class));
     }
 }
